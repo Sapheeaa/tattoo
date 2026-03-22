@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+  <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>sophias.tattoo</title>
+  </head>
+
+  <body>
+    <div class="page">
+      <div id="header"></div>
+
+      <main class="form_main">
+        <section class="form">
+          <div class="form_sector_left">
+            <img src="29.jpg"alt="Фото рабочего места"/>
+          </div>
+          <div class="form_sector_right">
+            <div class="step active" id="step1">
+              <div class="form_text">
+                Добро пожаловать! Ответьте на несколько вопросов для создания
+                вашей татуировки и бронирования сеанса.<br /><br />
+                Некоторые вопросы будут открытого типа, не стесняйтесь
+                высказывать свои мысли и не торопитесь.
+              </div>
+              <div class="form_button">
+                <button onclick="nextStep(2)">начать</button>
+              </div>
+            </div>
+
+            <div class="step" id="step2">
+              <div class="form_text">
+                Какого цвета вы видите вашу татуировку?
+              </div>
+              <label> <input type="radio" name="color" /> ч/б </label><br />
+              <label> <input type="radio" name="color" /> цветная </label><br />
+              <label> <input type="radio" name="color" /> красная </label>
+              <div class="form_button">
+                <button onclick="nextStep(3)">ответить</button>
+              </div>
+            </div>
+
+            <div class="step" id="step3">
+              <div class="form_text">Какая это будет часть тела?</div>
+              <div class="answers">
+                <label> <input type="radio" name="body" /> рука </label><br />
+                <label> <input type="radio" name="body" /> нога </label><br />
+                <label> <input type="radio" name="body" /> спина </label><br />
+                <label> <input type="radio" name="body" /> грудь </label><br />
+                <label> <input type="radio" name="body" /> живот </label><br />
+              </div>
+              <div class="form_button">
+                <button onclick="nextStep(4)">ответить</button>
+              </div>
+            </div>
+
+            <div class="step" id="step4">
+              <div class="form_text">Ваша татуировка будет перекрытием?</div>
+              <label> <input type="radio" name="body" /> да </label><br />
+              <label> <input type="radio" name="body" /> нет </label><br />
+              <div class="form_button">
+                <button onclick="nextStep(5)">ответить</button>
+              </div>
+            </div>
+
+            <div class="step" id="step5">
+              <div class="form_text">
+                У вас есть референсы или вдохновляющие вас картинки для
+                татуировки? Прикрепите их сюда.
+              </div>
+              <label for="photoUpload" class="upload_button">
+                прикрепить
+              </label>
+              <input type="file" id="photoUpload" multiple accept="image/*" />
+              <div id="fileCount"></div>
+              <div class="form_button">
+                <button type="button" onclick="nextStep(6)">ответить</button>
+              </div>
+            </div>
+
+            <div class="step" id="step6">
+              <div class="form_text">
+                Расскажите, что вы думаете о вашей татуировке.
+              </div>
+              <textarea id="tattooIdea" placeholder="Напишите вашу идею..."></textarea>
+              <div class="form_button">
+                <button type="button" onclick="nextStep(7)">ответить</button>
+              </div>
+            </div>
+
+            <div class="step" id="step7">
+              <div class="form_text">
+                Какие у вас ожидания по поводу дня сеанса?
+              </div>
+              <div class="time_answers">
+                <label><input type="radio" name="body"/>ближайшие недели </label><br />
+                <label> <input type="radio" name="body"/> через месяц </label><br />
+                <label><input type="radio" name="body"/> в течение сезона </label><br />
+                <label><input type="radio" name="body"/> не имеет значения </label><br />
+              </div>
+              <div class="form_button">
+                <button onclick="nextStep(8)">ответить</button>
+              </div>
+            </div>
+
+            <div class="step" id="step8">
+              <div class="form_text">Вам есть 18?</div>
+              <label> <input type="radio" name="age" value="yes" /> да </label><br />
+              <label> <input type="radio" name="age" value="no" /> нет </label><br />
+              <div id="warningMessage" class="warning_message">
+                ⚠ Сеанс возможен только с письменным разрешением от законного
+                опекуна.
+              </div>
+              <div class="form_button">
+                <button onclick="nextStep(9)">ответить</button>
+              </div>
+            </div>
+
+            <div class="step" id="step9">
+              <div class="form_text">
+                Напишите, пожалуйста, ваш номер телефона для связи в Телеграмме
+                или адрес электронной почты.
+              </div>
+              <textarea id="tattooIdea" placeholder="Как с вами связаться?"></textarea>
+              <div class="form_button">
+                <button type="button" onclick="nextStep(10)">ответить</button>
+              </div>
+            </div>
+
+            <div class="step" id="step10">
+              <div class="form_text">
+                Спасибо, что рассказали о себе! Мы скоро с вами свяжемся.<br /><br />
+                Для последующих действий проверьте ваш email или Telegram от
+                Sophias.tattoo
+              </div>
+              <button class="home_button" onclick="goHome()">Вернуться на главную</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <div id="footer"></div>
+      </footer>
+      <script src="script.js"></script>
+    </div>
+  </body>
+</html>
